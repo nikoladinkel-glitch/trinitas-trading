@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trinitas Trading - HOME</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+        }
+        .header {
+            background: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-circle {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #FFD700, #FF8C00);
+            border-radius: 50%;
+        }
+        .logo-text {
+            font-weight: 700;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.2;
+        }
+        .nav {
+            display: flex;
+            gap: 25px;
+            font-size: 13px;
+            color: #666;
+        }
+        .nav span {
+            cursor: pointer;
+        }
+        .lang {
+            font-size: 11px;
+            color: #999;
+        }
+        .alert-bar {
+            background: #FFFACD;
+            padding: 10px 40px;
+            text-align: center;
+            font-size: 13px;
+            color: #333;
+            border-bottom: 1px solid #FFE87C;
+            font-weight: 500;
+        }
+        .hero {
+            display: grid;
+            grid-template-columns: 0.85fr 1.6fr 0.85fr;
+            gap: 0;
+            min-height: 520px;
+        }
+        .hero-left {
+            background: #FFFACD;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .hero-left h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #333;
+            line-height: 1.25;
+        }
+        .hero-left strong {
+            font-weight: 700;
+        }
+        .hero-center {
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .hero-center img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .hero-right {
+            background: #7FBF3F;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+        }
+        .hero-right h2 {
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.25;
+        }
+        .hero-right button {
+            background: white;
+            color: #7FBF3F;
+            border: none;
+            padding: 12px 24px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            align-self: flex-start;
+        }
+        .content {
+            background: white;
+            padding: 60px 40px;
+        }
+        .content h2 {
+            text-align: center;
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .product-card {
+            background: #f9f9f9;
+            padding: 25px;
+            border-left: 4px solid #7FBF3F;
+            border-radius: 4px;
+        }
+        .product-card h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .product-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .footer {
+            background: #333;
+            color: white;
+            padding: 40px;
+            font-size: 13px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        .footer-section h4 {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #7FBF3F;
+        }
+        .footer-section {
+            line-height: 1.8;
+            color: #aaa;
+        }
+        .footer-section a {
+            color: #7FBF3F;
+            text-decoration: none;
+        }
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 20px;
+            text-align: center;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">
+        <div class="logo-circle"></div>
+        <div class="logo-text">TRINITAS<br>TRADING</div>
+    </div>
+    <div class="nav">
+        <span style="font-weight: 500;">Home</span>
+        <span>Leistungen</span>
+        <span>Autoklaven ▼</span>
+        <span>Be- & Entladestationen</span>
+        <span>Zubehör</span>
+        <span>Über uns</span>
+        <span>Kontakt</span>
+    </div>
+    <div class="lang">DE | EN | TR</div>
+</div>
+
+<div class="alert-bar">
+    ++ Trinitas Trading, Ihr Partner, wenn es um Autoklaventechnik geht... ++
+</div>
+
+<div class="hero">
+    <div class="hero-left">
+        <h1>Trinitas Trading<br>
+        <span style="font-weight: 400;">Ihr <strong>Partner</strong></span><br>
+        <span style="font-weight: 400;">wenn es um</span><br>
+        <strong>Autoklaventechnik</strong> geht!</h1>
+    </div>
+    
+    <div class="hero-center">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwwUAxUTAwMRAxMTExMRExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMT/2wBDAQICAgMDAwYDAwYMCAcIDAwIDAwIDAwMDAwIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMT/wAARCADIAMgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWm5ybnJ2eoqOkpaanqKmqsrO0tba2uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba2uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//Z" alt="Autoklave" />
+    </div>
+    
+    <div class="hero-right">
+        <h2>Ihr <strong>Partner</strong>,<br>
+        wenn es <strong>gut</strong><br>
+        sein soll.</h2>
+        
+        <h2>Ihr <strong>Partner</strong>,<br>
+        wenn es <strong>schnell</strong><br>
+        gehen soll.</h2>
+        
+        <button>Kontakt aufnehmen →</button>
+    </div>
+</div>
+
+<div class="content">
+    <h2>Unsere Produkte</h2>
+    
+    <div class="products">
+        <div class="product-card">
+            <div style="font-size: 40px; margin-bottom: 12px;">🔧</div>
+            <h3>Autoklaven</h3>
+            <p>Neu & Generalüberholt - wie neu!</p>
+        </div>
+        <div class="product-card">
+            <div style="font-size: 40px; margin-bottom: 12px;">⚙️</div>
+            <h3>Steuerung</h3>
+            <p>Moderne Steuerungs-Technik</p>
+        </div>
+        <div class="product-card">
+            <div style="font-size: 40px; margin-bottom: 12px;">📦</div>
+            <h3>Zubehör</h3>
+            <p>Ersatzteile & Zubehör</p>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>Kontakt</h4>
+            Rendsburger Str. 93<br>
+            24537 Neumünster<br><br>
+            +49 (0)4321-78336-11<br>
+            <a href="mailto:info@trinitas-trading.de">info@trinitas-trading.de</a>
+        </div>
+        <div class="footer-section">
+            <h4>Navigation</h4>
+            <a href="#">Home</a><br>
+            <a href="#">Leistungen</a><br>
+            <a href="#">Autoklaven</a><br>
+            <a href="#">Kontakt</a>
+        </div>
+        <div class="footer-section">
+            <h4>Rechtliches</h4>
+            <a href="#">Impressum</a><br>
+            <a href="#">Datenschutz</a><br>
+            <a href="#">AGB</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        Copyright © 2026 Trinitas Trading GmbH
+    </div>
+</div>
+
+</body>
+</html>

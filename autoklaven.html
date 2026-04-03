@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autoklaven – Trinitas Trading GmbH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, ::after, ::before { -webkit-box-sizing: border-box; box-sizing: border-box; }
+    html { font-size: 10px; -webkit-tap-highlight-color: rgba(0,0,0,0); scroll-behavior: smooth; }
+    body, html { margin: 0; padding: 0; }
+    body {
+      font-family: 'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.42857143;
+      color: #333;
+      background: #fff;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    img { max-width: 100%; display: block; }
+
+    :root {
+      --navy:    #0A1628;
+      --navy-md: #0F1F3A;
+      --navy-lt: #1B3054;
+      --green:   #5E9E22;
+      --green-h: #70BB28;
+      --green-lt:#EFF6E8;
+      --slate:   #8AA4BE;
+      --border:  #E4EBF0;
+      --muted:   #6d6d6d;
+      --gray:    #F4F7FA;
+    }
+
+    /* ══ TOP BAR ══ */
+    .topbar {
+      background: #07101E;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+    .topbar-left { font-size: 11.5px; color: var(--slate); letter-spacing: 0.04em; }
+    .topbar-right { display: flex; align-items: center; gap: 22px; font-size: 11.5px; }
+    .topbar-right a { color: var(--slate); transition: color 0.2s; }
+    .topbar-right a:hover { color: var(--green); }
+    .lang-sw { display: flex; gap: 5px; font-weight: 500; letter-spacing: 0.08em; }
+    .lang-sw span { color: var(--slate); cursor: pointer; transition: color 0.2s; }
+    .lang-sw span:hover, .lang-sw span.on { color: var(--green); }
+    .lang-sep { color: rgba(138,164,190,0.3); }
+
+    /* ══ NAVBAR ══ */
+    .navbar {
+      background: var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 2px 24px rgba(0,0,0,0.45);
+    }
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      height: 66px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+      margin-right: 28px;
+    }
+    .logo-img {
+      width: 46px; height: 46px;
+      border-radius: 3px;
+      object-fit: cover;
+      border: 1.5px solid rgba(94,158,34,0.35);
+    }
+    .logo-text strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.09em;
+    }
+    .logo-text small {
+      font-size: 9px;
+      color: var(--green);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .nav-links { display: flex; align-items: center; flex: 1; }
+    .nl {
+      font-size: 13px;
+      font-weight: 500;
+      color: #B0C4D8;
+      padding: 0 13px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      border-bottom: 2.5px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .nl:hover { color: #fff; border-bottom-color: var(--green); }
+    .nl.on   { color: #fff; border-bottom-color: var(--green); }
+    .nav-cta {
+      margin-left: 16px;
+      background: var(--green);
+      color: white;
+      padding: 9px 20px;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--green-h); transform: translateY(-1px); color: white; }
+
+    /* ══ TICKER ══ */
+    .ticker {
+      background: var(--green);
+      padding: 8px 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: white;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    /* ══ HERO SPLIT ══ */
+    .page-hero {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      min-height: 260px;
+    }
+    .hero-img-side {
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
+    }
+    .hero-img-side img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.6;
+      mix-blend-mode: luminosity;
+    }
+    .hero-img-side::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(10,22,40,0.7) 0%, transparent 60%);
+    }
+    .hero-img-side .hero-text {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 52px;
+    }
+    .hero-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    .hero-h1 {
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 14px;
+      color: rgba(200,216,232,0.85);
+      line-height: 1.6;
+      font-weight: 300;
+      max-width: 480px;
+    }
+    .hero-tagline-side {
+      background: var(--navy-md);
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+      border-left: 1px solid rgba(138,164,190,0.07);
+    }
+    .tagline-block {
+      border-left: 3px solid var(--green);
+      padding-left: 14px;
+    }
+    .tagline-block h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+    }
+    .tagline-block h3 em { font-style: italic; color: var(--green); }
+    .tagline-block p { font-size: 11.5px; color: var(--slate); margin-top: 3px; }
+
+    /* ══ BREADCRUMB ══ */
+    .breadcrumb {
+      background: var(--gray);
+      border-bottom: 1px solid var(--border);
+    }
+    .breadcrumb-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .breadcrumb-inner a { color: var(--green); transition: opacity 0.2s; }
+    .breadcrumb-inner a:hover { opacity: 0.75; }
+    .breadcrumb-sep { color: #ccc; }
+
+    /* ══ MAIN LAYOUT: sidebar + content ══ */
+    .page-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      position: sticky;
+      top: 82px;
+    }
+    .sidebar-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 2px; }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.2s, color 0.2s;
+      border-left: 2px solid transparent;
+    }
+    .sidebar-link:hover { background: var(--green-lt); color: var(--green); border-left-color: var(--green); }
+    .sidebar-link.on { background: var(--green-lt); color: var(--green); border-left-color: var(--green); font-weight: 600; }
+    .sidebar-link svg { flex-shrink: 0; }
+    .sidebar-cta {
+      margin-top: 28px;
+      background: var(--navy);
+      border-radius: 4px;
+      padding: 18px 16px;
+    }
+    .sidebar-cta p {
+      font-size: 12.5px;
+      color: var(--slate);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .sidebar-cta a {
+      display: block;
+      background: var(--green);
+      color: white;
+      text-align: center;
+      padding: 9px 14px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .sidebar-cta a:hover { background: var(--green-h); color: white; }
+
+    /* ── Content area ── */
+    .content-area h2 {
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .content-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .content-lead {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 720px;
+    }
+    .content-body {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #555;
+      margin-bottom: 14px;
+      max-width: 720px;
+    }
+    .content-highlight {
+      border-left: 3px solid var(--green);
+      padding: 12px 18px;
+      background: var(--green-lt);
+      border-radius: 0 3px 3px 0;
+      margin: 20px 0 28px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #3A5020;
+      font-weight: 500;
+      max-width: 700px;
+    }
+    .content-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+    .tag {
+      background: var(--gray);
+      border: 1px solid var(--border);
+      color: #555;
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .tag.green { background: var(--green-lt); border-color: rgba(94,158,34,0.3); color: var(--green); }
+
+    /* ══ IMAGE GRID — 4 large ══ */
+    .img-section { margin-bottom: 52px; }
+    .img-section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .img-grid-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .img-card {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--navy);
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+    .img-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s, opacity 0.3s;
+      opacity: 0.9;
+    }
+    .img-card:hover img { transform: scale(1.04); opacity: 1; }
+    .img-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,22,40,0.75) 0%, transparent 55%);
+      transition: opacity 0.3s;
+    }
+    .img-card:hover .img-card-overlay { opacity: 0.6; }
+    .img-card-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 14px 18px;
+      z-index: 2;
+    }
+    .img-card-label strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 0.01em;
+    }
+    .img-card-label span {
+      font-size: 11.5px;
+      color: rgba(200,216,232,0.75);
+    }
+    .img-card-badge {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: var(--green);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+      z-index: 2;
+    }
+
+    /* ══ ANGEBOTSANFRAGE FORM ══ */
+    .form-section {
+      background: var(--navy);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 0;
+    }
+    .form-head {
+      background: var(--navy-lt);
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid rgba(138,164,190,0.1);
+    }
+    .form-head-ico {
+      width: 38px; height: 38px;
+      background: rgba(94,158,34,0.2);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .form-head h3 { font-size: 16px; font-weight: 700; color: white; }
+    .form-head p { font-size: 12px; color: var(--slate); margin-top: 2px; }
+    .form-body { padding: 28px; }
+    .f-row { margin-bottom: 14px; }
+    .f-row label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--slate);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+    .f-row input, .f-row select, .f-row textarea {
+      width: 100%;
+      padding: 10px 13px;
+      font-size: 13px;
+      font-family: 'Roboto', sans-serif;
+      border-radius: 3px;
+      outline: none;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(138,164,190,0.18);
+      color: white;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .f-row input::placeholder, .f-row textarea::placeholder { color: rgba(138,164,190,0.5); }
+    .f-row select option { background: var(--navy-md); }
+    .f-row input:focus, .f-row select:focus, .f-row textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(94,158,34,0.15);
+      background: rgba(255,255,255,0.09);
+    }
+    .f-row textarea { resize: vertical; min-height: 100px; }
+    .f-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .f-row-2 label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--slate);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+    .f-row-2 input, .f-row-2 select {
+      width: 100%;
+      padding: 10px 13px;
+      font-size: 13px;
+      font-family: 'Roboto', sans-serif;
+      border-radius: 3px;
+      outline: none;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(138,164,190,0.18);
+      color: white;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .f-row-2 input::placeholder { color: rgba(138,164,190,0.5); }
+    .f-row-2 select option { background: var(--navy-md); }
+    .f-row-2 input:focus, .f-row-2 select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(94,158,34,0.15);
+    }
+    .f-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .f-check input[type=checkbox] { margin-top: 2px; flex-shrink: 0; accent-color: var(--green); }
+    .f-check span { font-size: 11.5px; color: var(--slate); line-height: 1.5; }
+    .f-check a { color: var(--green); }
+    .f-submit {
+      width: 100%;
+      padding: 13px;
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 3px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: 'Roboto', sans-serif;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .f-submit:hover { background: var(--green-h); transform: translateY(-1px); }
+    .f-submit:active { transform: translateY(0); }
+
+    /* ══ FOOTER ══ */
+    .footer-partner {
+      background: #F8FBFF;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-partner-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .partner-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    /* CrefoZert styled badge */
+    .crefozert-badge {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .crefozert-img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #0066CC;
+      flex-shrink: 0;
+    }
+    .crefozert-img img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 15%; }
+    .crefozert-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0066CC;
+      letter-spacing: 0.04em;
+    }
+    .crefozert-text span {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+      display: block;
+    }
+    /* Schleswig-Holstein Logo */
+    .sh-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .sh-logo-top {
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .sh-logo-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sh-emblem {
+      width: 44px;
+      height: 52px;
+      background: linear-gradient(180deg, #D40000 0%, #D40000 50%, #fff 50%, #fff 100%);
+      border-radius: 2px 2px 50% 50%;
+      border: 2px solid #bbb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .sh-emblem::after {
+      content: '🦁';
+      font-size: 18px;
+      position: absolute;
+      top: 4px;
+    }
+    .sh-name {
+      line-height: 1.2;
+    }
+    .sh-name strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+    }
+    .sh-name span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    /* EU.SH Logo */
+    .eush-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .eu-flag {
+      width: 50px;
+      height: 34px;
+      background: #003399;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .eush-text strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 900;
+      color: #003399;
+      letter-spacing: 0.04em;
+    }
+    .eush-text span {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .footer { background: #07101E; border-top: 1px solid rgba(138,164,190,0.07); }
+    .footer-top {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 48px 24px 40px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      border-bottom: 1px solid rgba(138,164,190,0.07);
+    }
+    .f-brand p {
+      font-size: 13px;
+      color: var(--slate);
+      line-height: 1.7;
+      margin: 14px 0 16px;
+      max-width: 280px;
+    }
+    .f-contact { display: flex; flex-direction: column; gap: 8px; }
+    .f-ci {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--slate);
+      line-height: 1.5;
+    }
+    .f-ci a { color: var(--green); }
+    .f-ci a:hover { opacity: 0.8; }
+    .f-col h4 {
+      font-size: 10px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .f-col li { margin-bottom: 9px; }
+    .f-col li a { font-size: 13px; color: var(--slate); transition: color 0.2s; }
+    .f-col li a:hover { color: var(--green); }
+    .footer-btm {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(138,164,190,0.45);
+    }
+    .footer-btm a { color: rgba(138,164,190,0.45); transition: color 0.2s; }
+    .footer-btm a:hover { color: var(--green); }
+    .footer-btm-links { display: flex; gap: 20px; }
+  </style>
+</head>
+<body>
+
+<!-- ══ TOP BAR ══ -->
+<div class="topbar">
+  <div class="topbar-left">++ Trinitas Trading GmbH · Rendsburger Str. 93 · 24537 Neumünster ++</div>
+  <div class="topbar-right">
+    <a href="tel:+4943217833611">+49 (0)4321 78336-11</a>
+    <a href="mailto:info@trinitas-trading.de">info@trinitas-trading.de</a>
+    <div class="lang-sw">
+      <span class="on">DE</span><span class="lang-sep">|</span>
+      <span>EN</span><span class="lang-sep">|</span>
+      <span>TR</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="brand_assets/Trinitas_1.jpg" alt="Trinitas Trading" class="logo-img">
+      <div class="logo-text">
+        <strong>TRINITAS</strong>
+        <small>Trading GmbH</small>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nl">Home</a>
+      <a href="index.html#leistungen" class="nl">Leistungen</a>
+      <a href="autoklaven.html" class="nl on">Autoklaven</a>
+      <a href="#" class="nl">Be- &amp; Entladestationen</a>
+      <a href="#" class="nl">Zubehör</a>
+      <a href="index.html#ueber-uns" class="nl">Über uns</a>
+    </div>
+    <a href="index.html#kontakt" class="nav-cta">Kontakt</a>
+  </div>
+</nav>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker">++ Ihr zuverlässiger Partner für Autoklaventechnik — Neu &amp; Generalüberholt — CE-zertifiziert — Europaweit ++</div>
+
+<!-- ══ HERO SPLIT ══ -->
+<div class="page-hero">
+  <div class="hero-img-side">
+    <img src="brand_assets/Trinitas_1.jpg" alt="Autoklave Trinitas Trading">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Autoklaventechnik · Trinitas Trading GmbH</div>
+      <h1 class="hero-h1">Autoklaven</h1>
+      <p class="hero-sub">Neu &amp; Generalüberholt — CE-zertifizierte Industrieautoklaven für höchste Anforderungen. Sofort verfügbar, europaweit lieferbar.</p>
+    </div>
+  </div>
+  <div class="hero-tagline-side">
+    <div class="tagline-block">
+      <h3>Ihr Partner,<br>wenn es <em>gut</em> sein soll.</h3>
+      <p>Höchste Qualität — bewährt &amp; zertifiziert</p>
+    </div>
+    <div class="tagline-block">
+      <h3>Ihr Partner,<br>wenn es <em>schnell</em> gehen soll.</h3>
+      <p>Kurze Lieferzeiten — europaweit verfügbar</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BREADCRUMB ══ -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html">Home</a>
+    <span class="breadcrumb-sep">›</span>
+    <span>Autoklaven</span>
+  </div>
+</div>
+
+<!-- ══ PAGE BODY ══ -->
+<div class="page-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Produktkategorien</div>
+    <nav class="sidebar-nav">
+      <a href="autoklaven.html" class="sidebar-link on">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Autoklaven
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Steuerungstechnik
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11a2 2 0 012 2v3M9 21h10a2 2 0 002-2v-7a2 2 0 00-2-2H9a2 2 0 00-2 2v7a2 2 0 002 2z"/></svg>
+        Be- &amp; Entladestationen
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        Ersatzteile &amp; Zubehör
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Generalüberholung
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Einsatzgebiete
+      </a>
+    </nav>
+
+    <div class="sidebar-cta">
+      <p>Interesse an einem Autoklaven? Wir erstellen Ihnen ein individuelles Angebot.</p>
+      <a href="#angebot">Angebot anfordern →</a>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="content-area">
+
+    <div class="content-eyebrow">Produkte</div>
+    <h2>Autoklaven — Neu &amp; Generalüberholt</h2>
+
+    <p class="content-lead">
+      Trinitas Trading ist Ihr Partner, wenn es um Autoklaventechnik geht. Wir liefern neue und generalüberholte Autoklaven von führenden Herstellern — zuverlässig, schnell und zu fairen Preisen.
+    </p>
+    <p class="content-body">
+      Wir sind auf gebrauchte, generalüberholte Autoklaven spezialisiert. Unsere Autoklaven werden vollständig überholt, auf den neuesten technischen Stand gebracht und anschließend wie neu ausgeliefert. Alle Geräte sind CE-zertifiziert und entsprechen den aktuellen europäischen Normen.
+    </p>
+    <p class="content-body">
+      Unser Sortiment umfasst Autoklaven verschiedener Größen, Druckstufen und Ausführungen — vom kompakten Laborautoklave bis zur großen Industrieanlage. Zubehör, Ersatzteile und Steuerungsmodernisierungen sind ebenfalls erhältlich.
+    </p>
+
+    <div class="content-highlight">
+      Trinitas Trading ist Ihr Partner, wenn es <strong>gut</strong> sein soll.<br>
+      Trinitas Trading ist Ihr Partner, wenn es <strong>schnell</strong> gehen soll.<br>
+      Autoklaven: <strong>Neu · Generalüberholt · Vermietung · Zubehör</strong>
+    </div>
+
+    <div class="content-tags">
+      <span class="tag green">CE-zertifiziert</span>
+      <span class="tag green">Neu &amp; Generalüberholt</span>
+      <span class="tag">Europaweit lieferbar</span>
+      <span class="tag">Vermietung möglich</span>
+      <span class="tag">Steuerungsmodernisierung</span>
+      <span class="tag">Ersatzteile &amp; Zubehör</span>
+    </div>
+
+    <!-- 4 GROSSE BILDER -->
+    <div class="img-section">
+      <div class="img-section-title">Unsere Autoklaven — Eindrücke</div>
+      <div class="img-grid-4">
+
+        <div class="img-card">
+          <img src="brand_assets/Trinitas_1.jpg" alt="Autoklave Außenanlage">
+          <div class="img-card-overlay"></div>
+          <span class="img-card-badge">Verfügbar</span>
+          <div class="img-card-label">
+            <strong>Industrieautoklav</strong>
+            <span>Außenaufstellung · CE-zertifiziert</span>
+          </div>
+        </div>
+
+        <div class="img-card">
+          <img src="https://placehold.co/800x600/0A1628/5E9E22?text=Autoklav+Innenansicht" alt="Autoklav Innenansicht">
+          <div class="img-card-overlay"></div>
+          <span class="img-card-badge">Generalüberholt</span>
+          <div class="img-card-label">
+            <strong>Autoklav — Innenansicht</strong>
+            <span>Druckkammer · Doppelwandig</span>
+          </div>
+        </div>
+
+        <div class="img-card">
+          <img src="https://placehold.co/800x600/0F1F3A/5E9E22?text=Steuerungseinheit" alt="Steuerungseinheit">
+          <div class="img-card-overlay"></div>
+          <span class="img-card-badge">SPS-Steuerung</span>
+          <div class="img-card-label">
+            <strong>Moderne Steuerungseinheit</strong>
+            <span>SPS · Touchpanel · Datenaufzeichnung</span>
+          </div>
+        </div>
+
+        <div class="img-card">
+          <img src="https://placehold.co/800x600/1B3054/5E9E22?text=Be-+%26+Entladestation" alt="Be- und Entladestation">
+          <div class="img-card-overlay"></div>
+          <span class="img-card-badge">Zubehör</span>
+          <div class="img-card-label">
+            <strong>Be- &amp; Entladestation</strong>
+            <span>Effizienter Materialfluss · Maßgefertigt</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ANGEBOTSANFRAGE FORM -->
+    <div id="angebot" class="form-section">
+      <div class="form-head">
+        <div class="form-head-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E9E22" stroke-width="2.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div>
+          <h3>Angebotsanfrage — Autoklaven</h3>
+          <p>Detaillierte Produktanfrage · Wir antworten innerhalb von 24 Stunden</p>
+        </div>
+      </div>
+      <div class="form-body">
+        <div class="f-row-2">
+          <div>
+            <label>Vorname *</label>
+            <input type="text" placeholder="Max">
+          </div>
+          <div>
+            <label>Nachname *</label>
+            <input type="text" placeholder="Mustermann">
+          </div>
+        </div>
+        <div class="f-row">
+          <label>Unternehmen *</label>
+          <input type="text" placeholder="Musterfirma GmbH">
+        </div>
+        <div class="f-row-2">
+          <div>
+            <label>E-Mail *</label>
+            <input type="email" placeholder="name@firma.de">
+          </div>
+          <div>
+            <label>Telefon</label>
+            <input type="tel" placeholder="+49 ...">
+          </div>
+        </div>
+        <div class="f-row">
+          <label>Produktkategorie *</label>
+          <select>
+            <option value="" disabled selected>Bitte wählen...</option>
+            <option>Autoklave — Neu</option>
+            <option>Autoklave — Generalüberholt</option>
+            <option>Steuerungstechnik</option>
+            <option>Be- &amp; Entladestation</option>
+            <option>Ersatzteile &amp; Zubehör</option>
+            <option>Generalüberholung meines Geräts</option>
+          </select>
+        </div>
+        <div class="f-row">
+          <label>Anforderungen &amp; Details</label>
+          <textarea placeholder="Beschreiben Sie Ihre Anforderungen, Stückzahl, Kammermaße, Druck, Temperatur..."></textarea>
+        </div>
+        <div class="f-check">
+          <input type="checkbox" id="dsgvo">
+          <span><label for="dsgvo">Ich stimme der <a href="#">Datenschutzerklärung</a> zu.</label></span>
+        </div>
+        <button class="f-submit">Angebot anfordern →</button>
+      </div>
+    </div>
+
+  </div><!-- end .content-area -->
+</div><!-- end .page-wrap -->
+
+<!-- ══ PARTNER LOGOS ══ -->
+<div class="footer-partner">
+  <div class="footer-partner-inner">
+
+    <!-- CrefoZert -->
+    <div>
+      <div class="partner-label">Bonitätszertifikat</div>
+      <div class="crefozert-badge">
+        <div class="crefozert-img">
+          <img src="brand_assets/Lutz bei Übergabe CrefoZert.jpg" alt="CrefoZert">
+        </div>
+        <div class="crefozert-text">
+          <strong>CrefoZert</strong>
+          <span>Ausgezeichnete Bonität</span>
+          <span>Trinitas Trading GmbH · 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Schleswig-Holstein -->
+    <div>
+      <div class="partner-label">Partner &amp; Förderung</div>
+      <div class="sh-logo">
+        <div class="sh-logo-main">
+          <div class="sh-emblem"></div>
+          <div class="sh-name">
+            <strong>Schleswig-Holstein</strong>
+            <span>Der echte Norden</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EU.SH -->
+    <div>
+      <div class="partner-label">Wir fördern Wirtschaft</div>
+      <div class="eush-logo">
+        <div class="eu-flag">🇪🇺</div>
+        <div class="eush-text">
+          <strong>EU.SH</strong>
+          <span>Europäischer Fonds für regionale<br>Entwicklung (EFRE) · Schleswig-Holstein</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kontaktdaten -->
+    <div>
+      <div class="partner-label">Kontakt</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="f-ci" style="font-size:13px;color:#555">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8AA4BE" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Rendsburger Str. 93<br>24537 Neumünster
+        </div>
+        <div class="f-ci" style="font-size:13px;color:#555">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8AA4BE" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .87h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L6.09 8.77a16 16 0 006.05 6.05l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <a href="tel:+4943217833611" style="color:var(--green)">+49 (0)4321 78336-11</a>
+        </div>
+        <div class="f-ci" style="font-size:13px;color:#555">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8AA4BE" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:info@trinitas-trading.de" style="color:var(--green)">info@trinitas-trading.de</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="f-brand">
+      <div style="display:flex;align-items:center;gap:11px">
+        <img src="brand_assets/Trinitas_1.jpg" alt="Trinitas Trading" style="width:44px;height:44px;border-radius:3px;object-fit:cover;border:1.5px solid rgba(94,158,34,0.35)">
+        <div>
+          <div style="font-size:14.5px;font-weight:700;color:#fff;letter-spacing:0.09em">TRINITAS</div>
+          <div style="font-size:9px;color:var(--green);letter-spacing:0.2em;text-transform:uppercase;font-weight:500">Trading GmbH</div>
+        </div>
+      </div>
+      <p>Ihr Partner für industrielle Autoklaventechnik — Neu, Generalüberholt, Modernisierung. Qualität aus Neumünster für ganz Europa.</p>
+      <div class="f-contact">
+        <div class="f-ci">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8AA4BE" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Rendsburger Str. 93, 24537 Neumünster
+        </div>
+        <div class="f-ci">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8AA4BE" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .87h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L6.09 8.77a16 16 0 006.05 6.05l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <a href="tel:+4943217833611">+49 (0)4321 78336-11</a>
+        </div>
+        <div class="f-ci">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8AA4BE" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:info@trinitas-trading.de">info@trinitas-trading.de</a>
+        </div>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#leistungen">Leistungen</a></li>
+        <li><a href="autoklaven.html">Autoklaven</a></li>
+        <li><a href="#">Be- &amp; Entladestationen</a></li>
+        <li><a href="#">Zubehör</a></li>
+        <li><a href="index.html#ueber-uns">Über uns</a></li>
+        <li><a href="index.html#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Produkte</h4>
+      <ul>
+        <li><a href="#">Autoklaven — Neu</a></li>
+        <li><a href="#">Autoklaven — Generalüberholt</a></li>
+        <li><a href="#">Steuerungstechnik</a></li>
+        <li><a href="#">Be- &amp; Entladestationen</a></li>
+        <li><a href="#">Ersatzteile</a></li>
+        <li><a href="#">Zubehör</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Rechtliches</h4>
+      <ul>
+        <li><a href="#">Impressum</a></li>
+        <li><a href="#">Datenschutz</a></li>
+        <li><a href="#">AGB</a></li>
+        <li><a href="#">Widerrufsbelehrung</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-btm">
+    <span>© 2026 Trinitas Trading GmbH · Alle Rechte vorbehalten</span>
+    <div class="footer-btm-links">
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+      <a href="#">AGB</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
